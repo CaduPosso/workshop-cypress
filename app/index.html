@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Tela de Login - Workshop</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; }
+        .login-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 300px; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 5px; }
+        .input-group input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #007fff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .error { color: red; font-size: 14px; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Login</h2>
+    <div class="input-group">
+        <label for="email-input">E-mail</label>
+        <input type="text" id="email-input" placeholder="usuario.teste@email.com">
+    </div>
+    <div class="input-group">
+        <label for="password-input">Senha</label>
+        <input type="password" id="password-input">
+    </div>
+    <button id="btn-entrar" onclick="validarLogin()">Entrar</button>
+    <div id="erro-mensagem" class="error class-alerta-erro">Credenciais inválidas. Tente novamente.</div>
+</div>
+
+<script>
+    function validarLogin() {
+        const email = document.getElementById('email-input').value;
+        const senha = document.getElementById('password-input').value;
+        const erroMsg = document.getElementById('erro-mensagem');
+
+        if (email === 'usuario.teste@email.com' && senha === 'SenhaSegura123') {
+            erroMsg.style.display = 'none';
+            // Simula redirecionamento mudando o hash da URL para o Cypress validar
+            window.location.hash = '/dashboard';
+            document.body.innerHTML = '<h1 id="mensagem-boas-vindas">Olá, usuário! Bem-vindo à Dashboard.</h1>';
+        } else {
+            erroMsg.style.display = 'block';
+        }
+    }
+</script>
+</body>
+</html>
